@@ -315,8 +315,12 @@
             color: #000;
             word-wrap: break-word;
             overflow-wrap: break-word;
-            white-space: pre-wrap;
+            white-space: normal;
+            line-height: 1.5;
             font-family: Arial, Helvetica, sans-serif;
+        }
+        .bba-post-body .post-comment .comment-line {
+            display: block;
         }
 
         .bba-replies {
@@ -365,7 +369,11 @@
             margin-top: 4px;
             word-wrap: break-word;
             overflow-wrap: break-word;
-            white-space: pre-wrap;
+            white-space: normal;
+            line-height: 1.5;
+        }
+        .bba-reply .reply-text .comment-line {
+            display: block;
         }
         .bba-reply .reply-btn {
             background: #c0c0c0;
@@ -574,6 +582,20 @@
             }
         }
 
+        function buildCommentLines(container, text, color) {
+            if (color) container.style.color = color;
+            const lines = text.split("\n");
+            lines.forEach((lineText, idx) => {
+                const lineEl = document.createElement("span");
+                lineEl.className = "comment-line";
+                lineEl.textContent = lineText;
+                if (idx < lines.length - 1) {
+                    lineEl.appendChild(document.createElement("br"));
+                }
+                container.appendChild(lineEl);
+            });
+        }
+
         function buildReplyElement(reply, postId, replyKey) {
             const replyEl = document.createElement("div");
             replyEl.className = "bba-reply";
@@ -641,10 +663,7 @@
 
             const rText = document.createElement("div");
             rText.className = "reply-text";
-            rText.textContent = reply.comment || "";
-            if (reply.textColor) {
-                rText.style.color = reply.textColor;
-            }
+            buildCommentLines(rText, reply.comment || "", reply.textColor);
             rContent.appendChild(rText);
 
             replyEl.appendChild(rContent);
@@ -724,10 +743,7 @@
 
                 const comment = document.createElement("div");
                 comment.className = "post-comment";
-                comment.textContent = post.comment || "";
-                if (post.textColor) {
-                    comment.style.color = post.textColor;
-                }
+                buildCommentLines(comment, post.comment || "", post.textColor);
                 body.appendChild(comment);
 
                 postEl.appendChild(body);

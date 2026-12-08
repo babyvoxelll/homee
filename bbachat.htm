@@ -309,8 +309,8 @@
             display: block;
         }
         .bba-post-body .post-comment {
-            flex: 1;
-            min-width: 200px;
+            flex: 0 1 auto;
+            max-width: 50%;
             font-size: 13px;
             color: #000;
             word-wrap: break-word;
@@ -349,8 +349,8 @@
             display: block;
         }
         .bba-reply .reply-content {
-            flex: 1;
-            min-width: 200px;
+            flex: 0 1 auto;
+            max-width: 50%;
         }
         .bba-reply .reply-header {
             display: flex;
@@ -411,6 +411,10 @@
             .bba-colors-row .label {
                 width: 75px;
             }
+            .bba-post-body .post-comment,
+            .bba-reply .reply-content {
+                max-width: 70%;
+            }
         }
         @media (max-width: 500px) {
             .bba-form-table td.label {
@@ -432,6 +436,10 @@
             .bba-colors-row .label {
                 width: 60px;
                 font-size: 10px;
+            }
+            .bba-post-body .post-comment,
+            .bba-reply .reply-content {
+                max-width: 85%;
             }
         }
     </style>
@@ -585,13 +593,10 @@
         function buildCommentLines(container, text, color) {
             if (color) container.style.color = color;
             const lines = text.split("\n");
-            lines.forEach((lineText, idx) => {
+            lines.forEach((lineText) => {
                 const lineEl = document.createElement("span");
                 lineEl.className = "comment-line";
                 lineEl.textContent = lineText;
-                if (idx < lines.length - 1) {
-                    lineEl.appendChild(document.createElement("br"));
-                }
                 container.appendChild(lineEl);
             });
         }

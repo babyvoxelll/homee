@@ -315,7 +315,7 @@
             color: #000;
             word-wrap: break-word;
             overflow-wrap: break-word;
-            white-space: normal;
+            white-space: pre-wrap;
             font-family: Arial, Helvetica, sans-serif;
         }
 
@@ -365,7 +365,7 @@
             margin-top: 4px;
             word-wrap: break-word;
             overflow-wrap: break-word;
-            white-space: normal;
+            white-space: pre-wrap;
         }
         .bba-reply .reply-btn {
             background: #c0c0c0;
@@ -724,26 +724,7 @@
 
                 const comment = document.createElement("div");
                 comment.className = "post-comment";
-                const maxCharsPerLine = 90;
-                const text = post.comment || "";
-                let formatted = "";
-                if (text.length > maxCharsPerLine) {
-                    const words = text.split(" ");
-                    let line = "";
-                    words.forEach((word) => {
-                        if ((line + " " + word).trim().length > maxCharsPerLine) {
-                            formatted += (formatted ? "\n" : "") + line.trim();
-                            line = word;
-                        } else {
-                            line += (line ? " " : "") + word;
-                        }
-                    });
-                    if (line) formatted += (formatted ? "\n" : "") + line.trim();
-                } else {
-                    formatted = text;
-                }
-                comment.style.whiteSpace = "pre-wrap";
-                comment.textContent = formatted;
+                comment.textContent = post.comment || "";
                 if (post.textColor) {
                     comment.style.color = post.textColor;
                 }
